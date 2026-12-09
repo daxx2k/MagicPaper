@@ -1,0 +1,1 @@
+package android.content;public class Context {private final java.io.File directory;public Context(java.io.File directory){this.directory=directory;}public java.io.File getFilesDir(){return directory;}}

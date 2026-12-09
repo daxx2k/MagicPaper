@@ -1,0 +1,15 @@
+package com.davide.inkcompanion;
+import java.util.*;
+final class DrawingIntent {
+ static String normalized(String s){return s==null?"":s.toLowerCase(Locale.ROOT).trim();}
+ static boolean forbidsVisual(String request){return normalized(request).matches("(?s).*\\b(non (?:mi )?disegn[a-z]*|non fare un disegno|do not draw|don't draw|draw conclusions)\\b.*");}
+ static boolean wantsVisual(String request,String intent){String s=normalized(request);if(forbidsVisual(s))return false;return Arrays.asList("draw","drawing","chart","diagram").contains(normalized(intent))||s.matches("(?s).*\\b(disegna(?:mi|ci|lo|la|ne)?|disegnar(?:e|mi|ci|lo|la|ne)|disegnate(?:mi|ci)?|draw(?:ing)?|sketch(?:ing)?|plot|dessine(?:r)?|dibuja(?:me)?|zeichne(?:n)?)\\b.*")||s.matches("(?s).*\\b(mi|ci)\\s+disegni\\b.*")||s.matches("(?s).*\\b(fammi|fai|crea|realizza|create|make)\\b.{0,50}\\b(disegno|disegnino|drawing|sketch|diagramma|grafico)\\b.*");}
+ static String subject(String request){String s=normalized(request);String[][] names={{"cow","mucca","vacca","cow"},{"bull","toro","bull"},{"cat","gatto","gattino","cat"},{"dog","cane","cagnolino","dog"},{"robot","robot"},{"tree","albero","tree"},{"flower","fiore","flower"},{"house","casa","house"},{"rocket","razzo","rocket"},{"heart","cuore","heart"},{"cell","cellula","cell"},{"atom","atomo","atom"}};for(String[] n:names)for(int i=1;i<n.length;i++)if(s.matches("(?s).*\\b"+n[i]+"\\b.*"))return n[0];return "";}
+ static String basicSubject(String request){String s=normalized(request).replaceAll("[.!?]$","");if(!s.matches("(?s)^(please |per favore )?(disegna|disegnami|draw|sketch) (un |uno |una |a |an |the )?(mucca|vacca|cow|toro|bull|gatto|cat|cane|dog|robot|albero|tree|fiore|flower|casa|house|razzo|rocket|cuore|heart|cellula|cell|atomo|atom)( please| per favore)?$"))return "";return subject(s);}
+ static boolean promise(String answer){String s=normalized(answer);return s.matches("(?s).*(disegner[oò]|i will draw|i'll draw|i will sketch|metto .+ per te).*" );}
+ static boolean wantsExplanation(String request){return normalized(request).matches("(?s).*\\b(spiega|spiegami|spiegazione|explain|explanation|describe|descrivi)\\b.*");}
+ static boolean wantsLabels(String request){return normalized(request).matches("(?s).*(didascali|etichett|caption|label|con la scritta|con scritto|with text|with the text|che dice|that says|aggiungi i nomi|add names).*" );}
+ static boolean wantsDiagram(String request){return normalized(request).matches("(?s).*\\b(schema|schematic|diagram|diagramma|anatomia|anatomy|mappa|map|grafico|chart|plot|flowchart)\\b.*");}
+ static boolean wantsLarge(String request){String s=normalized(request);if(s.matches("(?s).*(non.{0,12}grand|not.{0,12}(big|large)|don't enlarge|do not enlarge).*"))return false;return s.matches("(?s).*\\b(grande|grandi|ingrandisci|ingrandito|big|large|bigger|larger|enlarge|huge|full page|tutta pagina|grand|groß)\\b.*");}
+ static boolean wantsSmall(String request){return normalized(request).matches("(?s).*\\b(piccolo|piccola|piccolino|piccolina|small|smaller|tiny|mini|petit|klein)\\b.*");}
+}
