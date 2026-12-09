@@ -8,9 +8,9 @@ Inspired by a Redditor's post, I built Magic Paper to help my daughter practise 
 
 ## Demo
 
-[![Magic Paper: handwritten conversations, pencil sketches and tic-tac-toe](docs/magic-paper-demo.jpg)](https://www.youtube.com/shorts/o_pVeR2YT34)
+[![Magic Paper: handwritten conversations, pencil sketches and tic-tac-toe](docs/magic-paper-demo.jpg)](https://www.youtube.com/watch?v=AFOfqX38Pco)
 
-[Watch the demo on YouTube](https://www.youtube.com/shorts/o_pVeR2YT34)
+[Watch the demo on YouTube](https://www.youtube.com/watch?v=AFOfqX38Pco)
 
 ## Features
 
